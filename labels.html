@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sugar &amp; Label Guide — Healthy Tiffin Box Planner</title>
+    <meta
+      name="description"
+      content="Decode nutrition labels for school lunchboxes with side-by-side sugar meter comparisons, a teaspoon calculator, and a searchable guide to hidden names for sugar."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="labels">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Healthy Tiffin</a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="planner.html" class="nav-link">Planner</a>
+          <a href="labels.html" class="nav-link" aria-current="page">Labels</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="planner.html" class="btn btn-primary header-cta">Pack a Tiffin</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-controls="primary-nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Label Guide Hero -->
+      <section class="section">
+        <div class="container labels-hero">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <p class="meta-line">
+              <span>Kitchen Reference Card</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>4 g sugar = 1 level teaspoon</span>
+            </p>
+            <h1 class="display-title" style="font-size: clamp(2rem, 3.6vw, 3rem);">Read snack packets in ten seconds.</h1>
+            <p class="lead">
+              Front-of-pack claims like “energy” or “real fruit” rarely tell the whole story. Compare common school snacks against homemade kitchen swaps and turn gram numbers into visible teaspoons.
+            </p>
+            <div class="hero-actions">
+              <a href="#calculator" class="btn btn-primary">Try Teaspoon Calculator</a>
+              <a href="planner.html" class="text-link">Go to Planner</a>
+            </div>
+          </div>
+
+          <figure class="hero-media-card">
+            <div class="photo-frame" data-fallback-wrap>
+              <img
+                src="images/snack-swaps.jpg"
+                alt="Steel bowls of roasted makhana, dry-roasted peanuts, whole almonds, homemade date-sesame laddoos, and a water tumbler beside a blank kitchen index card."
+                referrerpolicy="no-referrer"
+                data-img-fallback
+              />
+              <div class="photo-fallback" aria-hidden="true"><span>Whole-Food Snack Swaps</span></div>
+            </div>
+            <figcaption class="hero-caption">
+              <span>Roasted makhana, peanuts, almonds &amp; date bites</span>
+              <span>No refined syrup</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Comparison Meters -->
+      <section class="section-tight" aria-labelledby="compare-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="compare-heading">Packet vs. homemade swap</h2>
+              <p class="section-subtitle">
+                Pick a common school snack pair to see both sugar meters animate side-by-side.
+              </p>
+            </div>
+          </div>
+
+          <div class="preset-tabs" role="group" aria-label="Snack comparison pairs">
+            <button type="button" class="preset-tab" data-compare="juice-guava" aria-pressed="true">Juice Box vs. Guava</button>
+            <button type="button" class="preset-tab" data-compare="biscuit-makhana" aria-pressed="false">Cream Biscuits vs. Makhana</button>
+            <button type="button" class="preset-tab" data-compare="yogurt-curd" aria-pressed="false">Flavoured Yoghurt vs. Curd</button>
+            <button type="button" class="preset-tab" data-compare="spread-paneer" aria-pressed="false">Choco Spread vs. Paneer Roll</button>
+          </div>
+
+          <div class="compare-grid">
+            <article class="compare-card" aria-live="polite">
+              <div class="compare-card-head">
+                <h3 class="compare-name" id="cmp-left-name">Packaged Fruit Juice</h3>
+                <span class="compare-serving" id="cmp-left-serving">200 ml tetra pack</span>
+              </div>
+
+              <div class="sugar-meter">
+                <div class="sugar-meter-head">
+                  <div class="sugar-reading">
+                    <span class="sugar-value tabular" id="cmp-left-value">0.0</span>
+                    <span class="sugar-unit">g added sugar</span>
+                  </div>
+                  <span class="sugar-status" id="cmp-left-status" data-level="high">High sugar</span>
+                </div>
+                <div class="meter-track-wrap">
+                  <div class="meter-track">
+                    <div class="meter-fill" id="cmp-left-fill" data-level="high"></div>
+                  </div>
+                  <div class="meter-ref-mark" aria-hidden="true"></div>
+                  <div class="meter-pointer-lane" aria-hidden="true">
+                    <div class="meter-pointer" id="cmp-left-pointer"></div>
+                  </div>
+                  <div class="meter-scale tabular">
+                    <span>0 g</span>
+                    <span>10 g</span>
+                    <span>20 g</span>
+                    <span>30 g</span>
+                  </div>
+                  <span class="meter-scale-ref tabular">25 g ref.</span>
+                </div>
+                <p class="meter-teaspoons"><strong class="tabular" id="cmp-left-spoons">0.0 tsp</strong><span class="meta-sep">·</span><span>Per packed serving</span></p>
+              </div>
+
+              <p class="compare-note" id="cmp-left-note"></p>
+            </article>
+
+            <article class="compare-card" aria-live="polite">
+              <div class="compare-card-head">
+                <h3 class="compare-name" id="cmp-right-name">Fresh Sliced Guava</h3>
+                <span class="compare-serving" id="cmp-right-serving">1 medium fruit</span>
+              </div>
+
+              <div class="sugar-meter">
+                <div class="sugar-meter-head">
+                  <div class="sugar-reading">
+                    <span class="sugar-value tabular" id="cmp-right-value">0.0</span>
+                    <span class="sugar-unit">g added sugar</span>
+                  </div>
+                  <span class="sugar-status" id="cmp-right-status" data-level="low">Low sugar</span>
+                </div>
+                <div class="meter-track-wrap">
+                  <div class="meter-track">
+                    <div class="meter-fill" id="cmp-right-fill" data-level="low"></div>
+                  </div>
+                  <div class="meter-ref-mark" aria-hidden="true"></div>
+                  <div class="meter-pointer-lane" aria-hidden="true">
+                    <div class="meter-pointer" id="cmp-right-pointer"></div>
+                  </div>
+                  <div class="meter-scale tabular">
+                    <span>0 g</span>
+                    <span>10 g</span>
+                    <span>20 g</span>
+                    <span>30 g</span>
+                  </div>
+                  <span class="meter-scale-ref tabular">25 g ref.</span>
+                </div>
+                <p class="meter-teaspoons"><strong class="tabular" id="cmp-right-spoons">0.0 tsp</strong><span class="meta-sep">·</span><span>Per fresh serving</span></p>
+              </div>
+
+              <p class="compare-note" id="cmp-right-note"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teaspoon Calculator -->
+      <section class="section" id="calculator" aria-labelledby="calc-heading">
+        <div class="container">
+          <div class="kitchen-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title" id="calc-heading">Label-to-teaspoon calculator</h2>
+                <p class="section-subtitle">
+                  Check the back of any packet, slide in the grams of sugar per serving and how many servings go into the tiffin bag.
+                </p>
+              </div>
+            </div>
+
+            <div class="calc-grid">
+              <div>
+                <div class="calc-field">
+                  <div class="calc-label-row">
+                    <label for="calc-grams">Sugar per serving on packet</label>
+                    <span class="tabular" id="calc-grams-out">12 g</span>
+                  </div>
+                  <input type="range" id="calc-grams" class="calc-range" min="0" max="30" step="1" value="12" />
+                </div>
+
+                <div class="calc-field" style="margin-bottom: 0;">
+                  <div class="calc-label-row">
+                    <label for="calc-servings">Servings packed in the bag</label>
+                    <span class="tabular" id="calc-servings-out">1 serving</span>
+                  </div>
+                  <input type="range" id="calc-servings" class="calc-range" min="1" max="3" step="0.5" value="1" />
+                </div>
+              </div>
+
+              <div class="calc-output">
+                <div class="sugar-meter">
+                  <div class="sugar-meter-head">
+                    <div class="sugar-reading">
+                      <span class="sugar-value tabular" id="calc-total-grams">12.0</span>
+                      <span class="sugar-unit">g total from packet</span>
+                    </div>
+                    <span class="sugar-status" id="calc-status" data-level="mid">Moderate sugar</span>
+                  </div>
+                  <div class="meter-track-wrap">
+                    <div class="meter-track">
+                      <div class="meter-fill" id="calc-fill" data-level="mid"></div>
+                    </div>
+                    <div class="meter-ref-mark" aria-hidden="true"></div>
+                    <div class="meter-pointer-lane" aria-hidden="true">
+                      <div class="meter-pointer" id="calc-pointer"></div>
+                    </div>
+                    <div class="meter-scale tabular">
+                      <span>0 g</span>
+                      <span>10 g</span>
+                      <span>20 g</span>
+                      <span>30 g+</span>
+                    </div>
+                    <span class="meter-scale-ref tabular">25 g ref.</span>
+                  </div>
+                  <div class="meter-teaspoons">
+                    <span>Equals</span>
+                    <strong class="tabular" id="calc-tsp">3.0 level teaspoons</strong>
+                    <span class="spoon-row" id="calc-spoon-row" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p id="calc-verdict" style="font-size: 0.9rem; color: var(--ink-soft);"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Step Reading Method -->
+      <section class="section-tight" aria-labelledby="steps-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="steps-heading">Four quick checks at the kitchen shelf</h2>
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <span class="step-num tabular">01. Serving size</span>
+              <p>A small biscuit pack often lists nutrition for 2 biscuits while the full sleeve holds 6.</p>
+            </div>
+            <div class="step-item">
+              <span class="step-num tabular">02. First three ingredients</span>
+              <p>Ingredients appear by weight. If sugar, syrup, or refined flour sits in the top three, keep it occasional.</p>
+            </div>
+            <div class="step-item">
+              <span class="step-num tabular">03. Divide by four</span>
+              <p>Take the added sugar grams and divide by 4 to picture level teaspoons inside the lunchbox.</p>
+            </div>
+            <div class="step-item">
+              <span class="step-num tabular">04. Whole vs. juice</span>
+              <p>Whole fruit keeps its natural fibre intact, slowing digestion far better than bottled juice or nectars.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hidden Sugar Aliases Directory -->
+      <section class="section" aria-labelledby="alias-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="alias-heading">Other names for added sugar on labels</h2>
+              <p class="section-subtitle">Search or filter common terms that add free sugars to packaged school foods.</p>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-bottom: 18px;">
+            <div class="filter-strip" role="group" aria-label="Filter sugar names">
+              <button type="button" class="filter-btn" data-alias-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-alias-filter="Syrup" aria-pressed="false">Syrups</button>
+              <button type="button" class="filter-btn" data-alias-filter="Dry" aria-pressed="false">Dry sugars</button>
+              <button type="button" class="filter-btn" data-alias-filter="Concentrate" aria-pressed="false">Concentrates</button>
+            </div>
+
+            <label for="alias-search" class="sr-only">Search sugar aliases</label>
+            <input type="search" id="alias-search" class="search-input" style="max-width: 280px;" placeholder="Search term (e.g. malto)..." />
+          </div>
+
+          <div class="alias-table-wrap">
+            <table class="alias-table">
+              <thead>
+                <tr>
+                  <th scope="col">Label term</th>
+                  <th scope="col">Group</th>
+                  <th scope="col">Often found in</th>
+                  <th scope="col">Kitchen note</th>
+                </tr>
+              </thead>
+              <tbody id="alias-table-body">
+                <!-- Populated by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="brand-wordmark" style="margin-bottom: 8px;">Healthy Tiffin</p>
+            <p class="section-subtitle" style="margin-top: 0;">
+              Practical school-nutrition label reference for households and classrooms. Values are illustrative educational estimates.
+            </p>
+          </div>
+          <div class="footer-credits" aria-label="Equal project credits">
+            <div class="footer-credit-cell">
+              <span class="footer-credit-title">CMR School, Kundapally</span>
+              <span class="footer-credit-caption">School community partner</span>
+            </div>
+            <div class="footer-credit-cell">
+              <a class="footer-credit-title" href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+              <span class="footer-credit-caption">Web platform partner</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-nav-row">
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="planner.html">Planner</a>
+            <a href="labels.html">Labels</a>
+            <a href="about.html">About</a>
+          </nav>
+          <p>Equal credit to CMR School, Kundapally and Oro.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

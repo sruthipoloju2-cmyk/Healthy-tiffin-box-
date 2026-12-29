@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiffin Box Planner — Healthy Tiffin Box Planner</title>
+    <meta
+      name="description"
+      content="Pack all four interactive stainless-steel lunchbox compartments, watch the sugar meter respond, save Monday to Friday tiffin plans, and print a kitchen fridge card."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="planner">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Healthy Tiffin</a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="planner.html" class="nav-link" aria-current="page">Planner</a>
+          <a href="labels.html" class="nav-link">Labels</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" class="btn btn-primary header-cta" id="print-header-btn">Print Card</button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-controls="primary-nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-intro">
+        <div class="container">
+          <div class="page-intro-row">
+            <div>
+              <p class="meta-line">
+                <span>Interactive Lunchbox Workbench</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span>Click or drag foods into slots</span>
+              </p>
+              <h1 class="page-title">Build today’s four-slot tiffin</h1>
+            </div>
+            <p class="section-subtitle" style="margin-top: 0;">
+              Select any compartment, then click a dish from the pantry (or drag it straight onto the steel tray). Plans save automatically inside your browser.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" style="padding-top: 0;">
+        <div class="container">
+          <!-- Day Switcher & Box Actions -->
+          <div class="toolbar no-print">
+            <div class="segmented" role="group" aria-label="Choose weekday">
+              <button type="button" class="seg-btn" data-day="Mon" aria-pressed="true">Mon</button>
+              <button type="button" class="seg-btn" data-day="Tue" aria-pressed="false">Tue</button>
+              <button type="button" class="seg-btn" data-day="Wed" aria-pressed="false">Wed</button>
+              <button type="button" class="seg-btn" data-day="Thu" aria-pressed="false">Thu</button>
+              <button type="button" class="seg-btn" data-day="Fri" aria-pressed="false">Fri</button>
+            </div>
+
+            <div class="toolbar-actions">
+              <label for="preset-select" class="sr-only">Load a preset tiffin</label>
+              <select id="preset-select" class="preset-select">
+                <option value="">Load preset box...</option>
+                <option value="idli-chana">Idli &amp; Chana Box</option>
+                <option value="paneer-wrap">Spinach Paneer Roll Box</option>
+                <option value="fruit-crunch">Guava &amp; Poha Break Box</option>
+                <option value="curd-rice">Cool Curd Rice Box</option>
+                <option value="packaged-watch">Packaged Snack Test</option>
+              </select>
+              <button type="button" class="btn btn-secondary" id="clear-box-btn">Clear Box</button>
+              <button type="button" class="btn btn-secondary" id="print-box-btn">Print Card</button>
+            </div>
+          </div>
+
+          <!-- Two-Zone Workbench: Interactive Steel Tiffin & Live Sugar Meter | Pantry Deck -->
+          <div class="workbench">
+            <div class="stage-stack">
+              <!-- Steel 4-Compartment Tiffin Box -->
+              <div class="tiffin-shell" aria-label="Four-compartment tiffin box">
+                <div class="tiffin-header-bar">
+                  <span id="active-day-label">Monday’s Tiffin Box</span>
+                  <span id="selected-slot-hint">Active slot: Main / Base</span>
+                </div>
+
+                <div class="tiffin-grid" id="tiffin-grid">
+                  <button
+                    type="button"
+                    class="tiffin-slot is-selected"
+                    data-slot="main"
+                    aria-label="Main and Base compartment"
+                  ></button>
+                  <button
+                    type="button"
+                    class="tiffin-slot"
+                    data-slot="protein"
+                    aria-label="Protein and Side compartment"
+                  ></button>
+                  <button
+                    type="button"
+                    class="tiffin-slot"
+                    data-slot="veggie"
+                    aria-label="Veggie and Crunch compartment"
+                  ></button>
+                  <button
+                    type="button"
+                    class="tiffin-slot"
+                    data-slot="treat"
+                    aria-label="Fruit and Treat compartment"
+                  ></button>
+                </div>
+
+                <div class="water-bar">
+                  <label class="water-toggle" for="water-check">
+                    <input type="checkbox" id="water-check" />
+                    <span>Steel water bottle packed (plain water)</span>
+                  </label>
+                  <span class="tabular" id="water-status-text" style="color: var(--muted);">0 g sugar</span>
+                </div>
+              </div>
+
+              <!-- Live Sugar Meter Motion Card -->
+              <div class="kitchen-card">
+                <div class="section-head" style="margin-bottom: 16px; padding-bottom: 12px;">
+                  <div>
+                    <h2 style="font-size: 1.2rem; font-weight: 700;">Live sugar meter</h2>
+                    <p class="section-subtitle" style="font-size: 0.85rem; margin-top: 2px;">
+                      Smooth scale calibrated to a 25 g added-sugar daily school reference.
+                    </p>
+                  </div>
+                  <div class="segmented no-print" role="group" aria-label="Sugar calculation mode">
+                    <button type="button" class="seg-btn" data-sugar-mode="added" aria-pressed="true">Added</button>
+                    <button type="button" class="seg-btn" data-sugar-mode="total" aria-pressed="false">Total incl. fruit</button>
+                  </div>
+                </div>
+
+                <div class="sugar-meter">
+                  <div class="sugar-meter-head">
+                    <div class="sugar-reading">
+                      <span class="sugar-value tabular" id="planner-sugar-value">0.0</span>
+                      <span class="sugar-unit" id="planner-sugar-unit">g added sugar</span>
+                    </div>
+                    <span class="sugar-status" id="planner-sugar-status" data-level="low">Low sugar · Ready to pack</span>
+                  </div>
+
+                  <div class="meter-track-wrap">
+                    <div class="meter-track" role="img" aria-label="Sugar meter scale from 0 to 30 grams">
+                      <div class="meter-fill" id="planner-meter-fill" data-level="low"></div>
+                    </div>
+                    <div class="meter-ref-mark" aria-hidden="true"></div>
+                    <div class="meter-pointer-lane" aria-hidden="true">
+                      <div class="meter-pointer" id="planner-meter-pointer"></div>
+                    </div>
+                    <div class="meter-scale tabular">
+                      <span>0 g</span>
+                      <span>10 g</span>
+                      <span>20 g</span>
+                      <span>30 g</span>
+                    </div>
+                    <span class="meter-scale-ref tabular">25 g ref.</span>
+                  </div>
+
+                  <div class="meter-teaspoons">
+                    <span>Level teaspoons:</span>
+                    <strong class="tabular" id="planner-spoon-text">0.0 tsp</strong>
+                    <span class="spoon-row" id="planner-spoon-row" aria-hidden="true"></span>
+                  </div>
+                </div>
+
+                <div class="swap-box" id="planner-swap-box" data-level="low" style="margin-top: 16px;">
+                  <div class="swap-box-text">
+                    <span class="swap-box-title" id="swap-title">Balanced box</span>
+                    <span id="swap-desc">Add a dish or test a packaged snack from the pantry to see live swap guidance.</span>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="apply-swap-btn" hidden>Apply swap</button>
+                </div>
+
+                <div class="planner-metrics" style="margin-top: 16px;">
+                  <div class="stat-cell">
+                    <span class="stat-num tabular" id="planner-protein">0 g</span>
+                    <span class="stat-label">Protein</span>
+                  </div>
+                  <div class="stat-cell">
+                    <span class="stat-num tabular" id="planner-fibre">0 g</span>
+                    <span class="stat-label">Fibre</span>
+                  </div>
+                  <div class="stat-cell">
+                    <span class="stat-num tabular" id="planner-kcal">0</span>
+                    <span class="stat-label">Est. kcal</span>
+                  </div>
+                  <div class="stat-cell">
+                    <span class="stat-num tabular" id="planner-slots-count">0 / 4</span>
+                    <span class="stat-label">Slots filled</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Searchable Food Card Pantry -->
+            <aside class="kitchen-card pantry-card" aria-label="Tiffin food pantry">
+              <div>
+                <h2 style="font-size: 1.2rem; font-weight: 700;">Kitchen pantry cards</h2>
+                <p class="section-subtitle" style="font-size: 0.86rem; margin-top: 4px;">
+                  Click <strong>Pack</strong> to fill the selected compartment, or drag any card onto a slot.
+                </p>
+              </div>
+
+              <div class="pantry-controls">
+                <label for="pantry-search" class="sr-only">Search foods</label>
+                <input
+                  type="search"
+                  id="pantry-search"
+                  class="search-input"
+                  placeholder="Search idli, paneer, guava, biscuit..."
+                />
+
+                <div class="filter-strip" role="group" aria-label="Filter pantry by slot or category">
+                  <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="filter-btn" data-filter="main" aria-pressed="false">Main</button>
+                  <button type="button" class="filter-btn" data-filter="protein" aria-pressed="false">Protein</button>
+                  <button type="button" class="filter-btn" data-filter="veggie" aria-pressed="false">Veggie</button>
+                  <button type="button" class="filter-btn" data-filter="treat" aria-pressed="false">Fruit &amp; Treat</button>
+                  <button type="button" class="filter-btn" data-filter="packaged" aria-pressed="false">Packaged Watch</button>
+                </div>
+              </div>
+
+              <div class="pantry-list" id="pantry-list" aria-live="polite">
+                <!-- Populated by script.js -->
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monday to Friday Saved Fridge Sheet -->
+      <section class="section" aria-labelledby="week-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="week-heading">Weekly tiffin sheet</h2>
+              <p class="section-subtitle">
+                Every weekday saves locally in your browser. Click any day card to inspect or swap its compartments.
+              </p>
+            </div>
+            <button type="button" class="btn btn-quiet no-print" id="fill-week-btn">Fill sample week</button>
+          </div>
+
+          <div class="week-grid" id="week-grid">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="brand-wordmark" style="margin-bottom: 8px;">Healthy Tiffin</p>
+            <p class="section-subtitle" style="margin-top: 0;">
+              Built for quick morning planning and calm classroom lunches. Values shown are approximate household nutrition estimates.
+            </p>
+          </div>
+          <div class="footer-credits" aria-label="Equal project credits">
+            <div class="footer-credit-cell">
+              <span class="footer-credit-title">CMR School, Kundapally</span>
+              <span class="footer-credit-caption">School community partner</span>
+            </div>
+            <div class="footer-credit-cell">
+              <a class="footer-credit-title" href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+              <span class="footer-credit-caption">Web platform partner</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-nav-row">
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="planner.html">Planner</a>
+            <a href="labels.html">Labels</a>
+            <a href="about.html">About</a>
+          </nav>
+          <p>Equal credit to CMR School, Kundapally and Oro.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

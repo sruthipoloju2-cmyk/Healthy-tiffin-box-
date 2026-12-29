@@ -1,0 +1,6 @@
+{
+  "name": "Healthy Tiffin Box Planner",
+  "description": "A hand-crafted multi-page static kitchen-card planner for balanced school tiffin boxes with interactive lunchbox slots, animated sugar meter feedback, and label-reading tools. Credited equally to CMR School, Kundapally and Powered by Oroindia.com.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
